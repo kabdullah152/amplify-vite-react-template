@@ -6,7 +6,7 @@ import { generateClient } from "aws-amplify/data";
 const client = generateClient<Schema>();
 
 function App() {
-  const { signOut } = useAuthenticator();
+  const { user, signOut } = useAuthenticator();
 
   const [todos, setTodos] = useState<Array<Schema["Todo"]["type"]>>([]);
 
@@ -28,7 +28,7 @@ function App() {
   return (
     <main>
       <h1>MY NOTES</h1>
-      <button onClick={createTodo}>+ new</button>
+      <button onClick={createTodo}>NEW NOTE</button>
       <ul>
         {todos.map((todo) => (
           <li
@@ -37,12 +37,10 @@ function App() {
         ))}
       </ul>
       <div>
-        Enter a new note.
+        To get started, enter a new note above.
         <br />
-        <a href="https://docs.amplify.aws/react/start/quickstart/#make-frontend-updates">
-          Review next step of this tutorial.
-        </a>
       </div>
+      <h1>{user?.signInDetails?.loginId}'s notes</h1>
       <button onClick={signOut}>Sign out</button>
     </main>
   );
